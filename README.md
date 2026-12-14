@@ -4,12 +4,13 @@ A plain-language guide to national elections across the European Union, for peop
 
 ## What's on the site
 
-- **3D globe**: a globe centred on Europe with the 27 EU countries in blue. Drag it (on phones: swipe sideways) to turn it; zoom with + / −, a pinch, or Ctrl/⌘ + scroll. Hover or tap a country to see who governs it, with a link to its Wikidata entry. Yellow stars mark countries that vote within the next twelve months. “Back to Europe” returns to the start.
-- **How a national vote reaches Brussels**: four steps from the ballot box to EU decisions.
+The site opens on the globe alone. Everything else sits in tabs (top bar on computers, bottom bar on phones), one view at a time instead of one long page. Each tab has its own address, so links, bookmarks and the back button work: `#europe` (globe), `#coming-up`, `#elections` (or a guide directly: `#france`, `#italy`, `#poland`, `#spain`), `#table` (also `#how`) and `#glossary`.
+
+- **3D globe**: a globe centred on Europe with the 27 EU countries in blue. Drag or swipe to turn it; zoom with the mouse wheel, a pinch or + / −. Hover or tap a country to see who governs it, with a link to its Wikidata entry. Yellow stars mark countries that vote within the next twelve months. “Back to Europe” returns to the start.
 - **Coming up**: a calendar of the next elections, each rated by its weight for Europe.
 - **Election guides**: polls, “What's at stake for Europe” and scenarios for France, Italy, Poland and Spain.
-- **Europe's table**: the 27 leaders in the European Council by political family, sorted from left to right (non-aligned leaders apart), with the voting rules. “Left” and “Right” explain themselves on hover.
-- **Glossary**: 34 terms (European Council, qualified majority, run-off and more), explained on hover.
+- **Europe's table**: the 27 leaders in the European Council by political family, sorted from left to right (non-aligned leaders apart), with the voting rules and “How a national vote reaches Brussels” (four steps from the ballot box to EU decisions). “Left” and “Right” explain themselves on hover.
+- **Glossary**: 34 terms (European Council, qualified majority, run-off and more), listed A–Z in their own tab and explained on hover wherever they appear.
 
 ## How it's built
 
