@@ -1,5 +1,6 @@
 # Every morning, compare the leaders on the site with Wikidata.
-# If something changed, open (or update) a pull request for review. Nothing is published without a merge.
+# If something changed, open (or update) a pull request. The weekly Claude review confirms it, completes
+# party and family, and merges it. Nothing is published without a merge.
 name: Daily data check
 
 on:
@@ -37,4 +38,3 @@ jobs:
           title: 'Data check: a leader changed'
           body-path: ${{ runner.temp }}/report.md
           add-paths: data/countries.json
-          assignees: louismody230
