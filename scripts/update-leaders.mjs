@@ -9,11 +9,13 @@
 // Usage: node scripts/update-leaders.mjs [--report path] [--fixture sparql-result.json]
 import fs from 'fs';
 
-const QID = { AT:'Q40', BE:'Q31', BG:'Q219', HR:'Q224', CY:'Q229', CZ:'Q213', DK:'Q35', EE:'Q191', FI:'Q33', FR:'Q142', DE:'Q183', GR:'Q41', HU:'Q28', IE:'Q27', IT:'Q38', LV:'Q211', LT:'Q37', LU:'Q32', MT:'Q233', NL:'Q55', PL:'Q36', PT:'Q45', RO:'Q218', SK:'Q214', SI:'Q215', ES:'Q29', SE:'Q34' };
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const reportPath = arg('--report'), fixture = arg('--fixture');
 const file = new URL('../data/countries.json', import.meta.url);
 const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+// Wikidata item of each country, e.g. FR → Q142 (stored next to the country in countries.json)
+const QID = Object.fromEntries(data.countries.map(c => [c.id, c.wikidata]));
+if (Object.values(QID).some(q => !/^Q\d+$/.test(q || ''))) throw new Error('Every country in countries.json needs a wikidata id like "Q142"');
 
 // Each branch gets its own country list and filters: joined after the UNION, they make Wikidata
 // scan all statements and time out.
