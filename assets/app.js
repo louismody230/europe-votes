@@ -8,7 +8,7 @@ const cal = kj.map(r => [r.when, r.title, r.stakes, r.text]);
 document.getElementById('updated').textContent = cj.meta.updated;
 const small = matchMedia('(max-width: 700px)'), touch = matchMedia('(hover: none)');
 const useSheet = () => small.matches || touch.matches;
-if (touch.matches) document.getElementById('maphint').textContent = 'Swipe sideways to turn the globe. Tap a country to see who runs it.';
+if (touch.matches) document.getElementById('maphint').textContent = 'Swipe to turn the globe, pinch to zoom. Tap a country to see who runs it.';
 // Bottom sheet: on phones and touch screens, country details and glossary terms open here instead of in a floating box.
 const sheet = document.getElementById('sheet'), sheetB = document.getElementById('sheet-b');
 let sheetFrom = null;
@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{if(pinned&&!box.contains(e.target)&&!e.tar
 const pick=document.getElementById('pick');
 pick.insertAdjacentHTML('beforeend',Object.entries(C).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([id,c])=>`<option value="${id}">${esc(c[0])}</option>`).join(''));
 // Picking a country turns the globe to it.
-pick.addEventListener('change',()=>{const id=pick.value;if(!id)return;if(useSheet()){countrySheet(id);globe.flyTo(id);return;}pinned=null;hide();box.scrollIntoView({block:'center',behavior:'smooth'});globe.flyTo(id,()=>pin(id));});
+pick.addEventListener('change',()=>{const id=pick.value;if(!id)return;if(useSheet()){countrySheet(id);globe.flyTo(id);return;}pinned=null;hide();globe.flyTo(id,()=>pin(id));});
 
 const lv=n=>`<span class="lvl" aria-label="${['','Low','Medium','High'][n]} stakes for Europe">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
 const GK={EPP:'epp',SD:'sd',RE:'renew',ECR:'ecr',PFE:'pfe',LEFT:'left',GRN:'greens',NA:'na'};
@@ -103,13 +103,22 @@ document.addEventListener('focusout',e=>{if(e.target.closest?.('.term')&&!glPin)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')glHide();});
 addEventListener('scroll',()=>{if(gl.classList.contains('show')&&!glPin)glHide();},{passive:true});
 document.getElementById('gloss').innerHTML=Object.values(GL).sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('');
-// Bottom tab bar (phones): highlight the section in view
-const tabLinks=[...document.querySelectorAll('.tabbar a')];
-const secs=tabLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
-let ticking=false;
-function markTab(){ticking=false;let cur=0;secs.forEach((s,i)=>{const el=s.id==='glossary'?s.closest('footer'):s;if(el.getBoundingClientRect().top<innerHeight*.4)cur=i;});tabLinks.forEach((a,i)=>a.setAttribute('aria-current',i===cur));}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(markTab);}},{passive:true});markTab();
-function route(){const h=location.hash.slice(1);if(h==='glossary')document.getElementById('glossary').open=true;if(E[h]){open(h);pinned=null;hide();document.getElementById('elections').scrollIntoView();}}
+// Tabs: one view at a time instead of one long page. The address (#coming-up, #france …) says which view
+// is open, so links, the back button and bookmarks all work.
+const top=document.getElementById('top'),views=[...document.querySelectorAll('.view')];
+const navH=()=>document.documentElement.style.setProperty('--nav-h',top.offsetHeight+'px');
+new ResizeObserver(navH).observe(top);navH();
+const viewOf=h=>E[h]?'elections':h==='how'?'table':views.some(v=>v.id===h)?h:'europe';
+const names={europe:'',['coming-up']:'Coming up',elections:'Election guides',table:'Europe’s table',glossary:'Glossary'};
+function route(e){const h=location.hash.slice(1),v=viewOf(h);
+ views.forEach(x=>x.hidden=x.id!==v);document.body.dataset.view=v;
+ document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ document.title=(names[v]?names[v]+' · ':'')+'Europe Votes';
+ glHide();if(v!=='europe'){pinned=null;hide();}
+ if(E[h])open(h);
+ if(h==='how')document.getElementById('how').scrollIntoView();else scrollTo(0,0);
+ // After a click on a tab, move keyboard and screen-reader focus to the new view's heading.
+ if(e&&v!=='europe')document.querySelector('#'+v+' h2')?.focus({preventScroll:true});}
 open('france');window.addEventListener('hashchange',route);route();
 })().catch(err => {
   console.error(err);

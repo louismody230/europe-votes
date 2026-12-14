@@ -1,6 +1,6 @@
 // Europe Votes: the 3D globe. An orthographic projection of data/globe.json, drawn on a canvas with d3-geo.
-// Drag (or swipe sideways on phones) to turn it; zoom with the +/− buttons, pinch, or Ctrl/⌘ + scroll.
-// Plain scrolling is left to the page so the globe never traps the reader at the top.
+// Drag or swipe to turn it; zoom with the mouse wheel, a pinch or the +/− buttons.
+// The globe sits on a landing view that does not scroll, so it can take every gesture.
 window.makeGlobe = function (canvas, world, opt) {
   const ctx = canvas.getContext('2d');
   const obj = world.objects.countries;
@@ -38,13 +38,15 @@ window.makeGlobe = function (canvas, world, opt) {
 
   function size() {
     const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return; // the map tab is hidden: wait until it is shown
     W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     R0 = Math.min(W, H) / 2;
     // Starting zoom: Europe fills most of the box, but on wide screens the rim of the globe stays in view.
     const fit = Math.min(0.92 * H / 0.66, 0.92 * W / 0.62) / R0;
-    const old = homeZoom; homeZoom = Math.min(fit, W > 860 ? 1.75 : 2.4);
+    const old = homeZoom; homeZoom = Math.min(fit, W > 860 ? 1.55 : 2.4);
     zoom = zoom === old ? homeZoom : zoom;
+    if (!started) { started = true; intro(); }
     draw();
   }
   const centre = () => [-rot[0], -rot[1]];
@@ -150,8 +152,6 @@ window.makeGlobe = function (canvas, world, opt) {
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-      // On touch screens a mostly vertical swipe belongs to the page: let it scroll and leave the globe alone.
-      if (!drag.moved && e.pointerType !== 'mouse' && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
       if (!drag.moved) { drag.moved = true; canvas.setPointerCapture(e.pointerId); canvas.classList.add('drag'); opt.onHover && opt.onHover(null); }
       const k = 180 / Math.PI / R();
       rot = [drag.rot[0] + dx * k, Math.max(-85, Math.min(85, drag.rot[1] - dy * k))];
@@ -173,11 +173,11 @@ window.makeGlobe = function (canvas, world, opt) {
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !drag) opt.onHover && opt.onHover(null); });
-  // Ctrl/⌘ + scroll zooms (this is also what a trackpad pinch sends); plain scrolling moves the page.
+  // The wheel zooms (a trackpad pinch arrives as a wheel event too).
   canvas.addEventListener('wheel', e => {
-    if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault(); stop();
-    zoom = clampZoom(zoom * Math.exp(-e.deltaY * 0.004)); redraw();
+    const d = Math.max(-120, Math.min(120, e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY)); // Firefox counts in lines
+    zoom = clampZoom(zoom * Math.exp(-d * 0.0025)); redraw();
     opt.onMoved && opt.onMoved(atHome());
   }, { passive: false });
   canvas.addEventListener('keydown', e => {
@@ -202,11 +202,12 @@ window.makeGlobe = function (canvas, world, opt) {
     },
   };
 
+  // Opening move, the first time the globe is on screen: it swings in from the Atlantic and settles on Europe.
+  let started = false;
+  function intro() { if (!reduce) { rot = [40, -18]; zoom = homeZoom * 0.55; tween(HOME, homeZoom, 1600); } }
   colours();
   new ResizeObserver(size).observe(canvas);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colours(); redraw(); });
   size();
-  // Opening move: the globe swings in from the Atlantic and settles on Europe.
-  if (!reduce) { rot = [40, -18]; zoom = homeZoom * 0.55; draw(); tween(HOME, homeZoom, 1600); }
   return api;
 };
