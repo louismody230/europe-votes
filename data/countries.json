@@ -1,0 +1,278 @@
+{
+ "meta": {
+  "updated": "2026-12-14",
+  "note": "Leaders as of December 2026. Editorial texts are drafts and need review."
+ },
+ "countries": [
+  {
+   "id": "FI",
+   "name": "Finland",
+   "leader": "Petteri Orpo",
+   "role": "Prime minister",
+   "party": "National Coalition",
+   "family": "EPP",
+   "next": "Parliament, April 2027",
+   "guide": ""
+  },
+  {
+   "id": "SE",
+   "name": "Sweden",
+   "leader": "Ulf Kristersson",
+   "role": "Prime minister",
+   "party": "Moderates",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "EE",
+   "name": "Estonia",
+   "leader": "Kristen Michal",
+   "role": "Prime minister",
+   "party": "Reform Party",
+   "family": "RE",
+   "next": "Parliament, March 2027",
+   "guide": ""
+  },
+  {
+   "id": "DK",
+   "name": "Denmark",
+   "leader": "Mette Frederiksen",
+   "role": "Prime minister",
+   "party": "Social Democrats",
+   "family": "SD",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "LV",
+   "name": "Latvia",
+   "leader": "Andris Kulbergs",
+   "role": "Prime minister",
+   "party": "United List",
+   "family": "ECR",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "IE",
+   "name": "Ireland",
+   "leader": "Micheál Martin",
+   "role": "Taoiseach",
+   "party": "Fianna Fáil",
+   "family": "RE",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "NL",
+   "name": "Netherlands",
+   "leader": "Rob Jetten",
+   "role": "Prime minister",
+   "party": "D66",
+   "family": "RE",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "DE",
+   "name": "Germany",
+   "leader": "Friedrich Merz",
+   "role": "Chancellor",
+   "party": "CDU",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "PL",
+   "name": "Poland",
+   "leader": "Donald Tusk",
+   "role": "Prime minister",
+   "party": "Civic Coalition",
+   "family": "EPP",
+   "next": "Parliament, autumn 2027",
+   "guide": "poland"
+  },
+  {
+   "id": "LT",
+   "name": "Lithuania",
+   "leader": "Gitanas Nausėda",
+   "role": "President",
+   "party": "Independent",
+   "family": "NA",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "BE",
+   "name": "Belgium",
+   "leader": "Bart De Wever",
+   "role": "Prime minister",
+   "party": "N-VA",
+   "family": "ECR",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "CZ",
+   "name": "Czechia",
+   "leader": "Andrej Babiš",
+   "role": "Prime minister",
+   "party": "ANO",
+   "family": "PFE",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "SK",
+   "name": "Slovakia",
+   "leader": "Robert Fico",
+   "role": "Prime minister",
+   "party": "Smer",
+   "family": "NA",
+   "next": "Parliament, by autumn 2027",
+   "guide": ""
+  },
+  {
+   "id": "FR",
+   "name": "France",
+   "leader": "Emmanuel Macron",
+   "role": "President",
+   "party": "Renaissance",
+   "family": "RE",
+   "next": "President, 18 April 2027",
+   "guide": "france"
+  },
+  {
+   "id": "LU",
+   "name": "Luxembourg",
+   "leader": "Luc Frieden",
+   "role": "Prime minister",
+   "party": "CSV",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "AT",
+   "name": "Austria",
+   "leader": "Christian Stocker",
+   "role": "Chancellor",
+   "party": "ÖVP",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "HU",
+   "name": "Hungary",
+   "leader": "Péter Magyar",
+   "role": "Prime minister",
+   "party": "Tisza",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "RO",
+   "name": "Romania",
+   "leader": "Nicușor Dan",
+   "role": "President",
+   "party": "Independent",
+   "family": "NA",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "PT",
+   "name": "Portugal",
+   "leader": "Luís Montenegro",
+   "role": "Prime minister",
+   "party": "PSD",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "ES",
+   "name": "Spain",
+   "leader": "Pedro Sánchez",
+   "role": "Prime minister, outgoing",
+   "party": "PSOE",
+   "family": "SD",
+   "next": "New government forming; local votes May 2027",
+   "guide": "spain"
+  },
+  {
+   "id": "IT",
+   "name": "Italy",
+   "leader": "Giorgia Meloni",
+   "role": "Prime minister",
+   "party": "Brothers of Italy",
+   "family": "ECR",
+   "next": "Parliament, by December 2027",
+   "guide": "italy"
+  },
+  {
+   "id": "SI",
+   "name": "Slovenia",
+   "leader": "Janez Janša",
+   "role": "Prime minister",
+   "party": "SDS",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "HR",
+   "name": "Croatia",
+   "leader": "Andrej Plenković",
+   "role": "Prime minister",
+   "party": "HDZ",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "BG",
+   "name": "Bulgaria",
+   "leader": "Rumen Radev",
+   "role": "Prime minister",
+   "party": "Progressive Bulgaria",
+   "family": "NA",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "MT",
+   "name": "Malta",
+   "leader": "Robert Abela",
+   "role": "Prime minister",
+   "party": "Labour",
+   "family": "SD",
+   "next": "",
+   "guide": ""
+  },
+  {
+   "id": "GR",
+   "name": "Greece",
+   "leader": "Kyriakos Mitsotakis",
+   "role": "Prime minister",
+   "party": "New Democracy",
+   "family": "EPP",
+   "next": "Parliament, by summer 2027",
+   "guide": ""
+  },
+  {
+   "id": "CY",
+   "name": "Cyprus",
+   "leader": "Nikos Christodoulides",
+   "role": "President",
+   "party": "Independent",
+   "family": "EPP",
+   "next": "",
+   "guide": ""
+  }
+ ]
+}

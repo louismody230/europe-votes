@@ -1,0 +1,85 @@
+// Europe Votes: renders the map, calendar, election guides and glossary from the JSON files in /data.
+(async () => {
+const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+const [MAP, cj, gj, kj, E] = await Promise.all(['data/map.json', 'data/countries.json', 'data/glossary.json', 'data/calendar.json', 'data/elections.json'].map(get));
+const C = Object.fromEntries(cj.countries.map(c => [c.id, [c.name, c.leader, c.role, c.party, c.family, c.next, c.guide]]));
+const GL = Object.fromEntries(gj.map(g => [g.id, [g.term, g.text]]));
+const cal = kj.map(r => [r.when, r.title, r.stakes, r.text]);
+document.getElementById('updated').textContent = cj.meta.updated;
+if(matchMedia('(hover: none)').matches)document.getElementById('how').textContent='Tap a country to see who runs it.';
+const G={EPP:['EPP','var(--epp)','centre-right'],SD:['S&D','var(--sd)','centre-left'],RE:['Renew','var(--renew)','liberal'],ECR:['ECR','var(--ecr)','national conservative'],PFE:['Patriots','var(--pfe)','hard right'],LEFT:['Left','var(--left)','radical left'],GRN:['Greens','var(--green)','green'],NA:['Non-aligned','var(--na)','no European party']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const star=(x,y,r)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;p+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return p+'Z';};
+const svg=document.getElementById('map'),box=document.getElementById('mapbox'),tip=document.getElementById('tip');
+const cen={};MAP.eu.forEach(e=>cen[e.id]=e.c);
+svg.innerHTML=`<path class="o" d="${MAP.other}"/>`+MAP.eu.map(e=>`<path class="c" id="c-${e.id}" data-id="${e.id}" tabindex="0" role="button" aria-label="${esc(C[e.id][0])}" d="${e.d}"/>`).join('')
+ +`<circle class="hit" data-id="MT" cx="${cen.MT[0]}" cy="${cen.MT[1]}" r="12"/>`
+ +MAP.eu.filter(e=>C[e.id][5]).map(e=>`<path class="st" d="${star(e.c[0],e.c[1],11)}"/>`).join('');
+let pinned=null;
+function fill(id){const c=C[id],g=G[c[4]];
+ tip.innerHTML=`<b>${esc(c[0])}</b>${esc(c[1])}<div class="m">${esc(c[2])} · ${esc(c[3])}</div><div class="m"><span class="dot" style="background:${g[1]}"></span>${esc(g[0])}, ${esc(g[2])}</div>${c[5]?`<div style="margin-top:6px">Next: ${esc(c[5])}</div>`:''}${c[6]?`<a href="#${c[6]}">Election guide</a>`:''}`;}
+function place(x,y){const bw=box.clientWidth,tw=tip.offsetWidth,th=tip.offsetHeight;let l=x+16,t=y+16;if(l+tw>bw)l=x-tw-16;if(l<0)l=Math.max(0,bw-tw);if(t+th>box.clientHeight)t=y-th-16;tip.style.left=l+'px';tip.style.top=Math.max(0,t)+'px';}
+function at(id){const s=svg.clientWidth/1000,r=svg.getBoundingClientRect(),b=box.getBoundingClientRect();return[cen[id][0]*s+r.left-b.left,cen[id][1]*s+r.top-b.top];}
+function hi(id){svg.querySelectorAll('.c.on').forEach(p=>p.classList.remove('on'));if(id)document.getElementById('c-'+id).classList.add('on');}
+function show(id,x,y){fill(id);hi(id);tip.classList.add('show');place(x,y);}
+function hide(){if(pinned)return;tip.classList.remove('show','pin');hi(null);}
+svg.addEventListener('pointermove',e=>{if(pinned||e.pointerType!=='mouse')return;const id=e.target.dataset?.id;if(!id)return hide();const b=box.getBoundingClientRect();show(id,e.clientX-b.left,e.clientY-b.top);});
+svg.addEventListener('pointerleave',hide);
+svg.addEventListener('click',e=>{const id=e.target.dataset?.id;if(!id){pinned=null;return hide();}pinned=id;const [x,y]=at(id);show(id,x,y);tip.classList.add('pin');});
+svg.addEventListener('focusin',e=>{const id=e.target.dataset?.id;if(!id)return;pinned=id;const [x,y]=at(id);show(id,x,y);tip.classList.add('pin');});
+svg.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=null;hide();}});
+document.addEventListener('click',e=>{if(pinned&&!box.contains(e.target)){pinned=null;hide();}});
+
+const lv=n=>`<span class="lvl" aria-label="${['','Low','Medium','High'][n]} stakes for Europe">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+const GK={EPP:'epp',SD:'sd',RE:'renew',ECR:'ecr',PFE:'pfe',LEFT:'left',GRN:'greens',NA:'na'};
+const term=s=>s.replace(/\[\[(\w+)\|([^\]]+)\]\]/g,(m,k,t)=>GL[k]?`<button type="button" class="term" data-g="${k}">${t}</button>`:t);
+const T=s=>term(esc(s));
+document.getElementById('cal').innerHTML=cal.map(r=>`<details class="r"><summary><span class="d">${esc(r[0])}</span><span class="t">${esc(r[1])}</span>${lv(r[2])}</summary><p>${T(r[3])}</p></details>`).join('');
+
+const tabs=document.getElementById('tabs'),guide=document.getElementById('guide'),keys=Object.keys(E);
+tabs.innerHTML=keys.map(k=>`<button role="tab" id="tab-${k}" aria-selected="false" data-k="${k}">${E[k].name}</button>`).join('');
+function open(k){const e=E[k];if(!e)return;
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ const max=e.polls[0][1];
+ guide.innerHTML=`<div class="el"><div>
+  <h3 style="font-size:30px">${esc(e.title)}</h3><p class="lead">${T(e.lead)}</p>
+  <div class="facts">${e.facts.map(f=>`<div><span>${esc(f[0])}</span> ${T(f[1])}</div>`).join('')}</div>
+  <div class="bars">${e.polls.map((p,i)=>`<div class="bar${i?'':' top'}"><div class="n" title="${esc(p[0])}">${esc(p[0])}</div><div class="tr"><i style="width:${p[1]/max*100}%"></i></div><div class="v">${e.seats?p[1]:p[1].toFixed(1)+'%'}</div></div>`).join('')}</div>
+  <p class="src">${term(e.src)}</p>
+ </div><div>
+  <h3>What’s at stake for Europe</h3>
+  ${e.stakes.map(s=>`<details class="s"><summary>${esc(s[0])} ${lv(s[1])}</summary><p>${T(s[2])}</p></details>`).join('')}
+  <details class="more"><summary>What could happen</summary>${e.scen.map(s=>`<p><b>${esc(s[0])}.</b> <span style="color:var(--soft)">${T(s[1])}</span></p>`).join('')}</details>
+  <p class="src">Draft editorial assessment; ratings are a judgement, not data.</p>
+ </div></div>`;}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.k);open(b.dataset.k);}});
+tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=keys.indexOf(document.activeElement.dataset.k);if(i<0)return;const n=keys.at((i+(e.key==='ArrowRight'?1:-1))%keys.length);document.getElementById('tab-'+n).focus();open(n);});
+
+const order=['EPP','RE','ECR','SD','PFE','NA'],cnt={};Object.values(C).forEach(c=>cnt[c[4]]=(cnt[c[4]]||0)+1);
+document.getElementById('seats').innerHTML=order.filter(k=>cnt[k]).map(k=>`<div class="${k==='RE'?'dk':''}" style="flex:${cnt[k]};background:${G[k][1]}" title="${esc(G[k][0])}">${cnt[k]}</div>`).join('');
+document.getElementById('legend').innerHTML=order.filter(k=>cnt[k]).map(k=>`<span><span class="dot" style="background:${G[k][1]}"></span>${term(`[[${GK[k]}|${esc(G[k][0])}]]`)}, ${esc(G[k][2])}</span>`).join('');
+document.querySelector('#council tbody').innerHTML=Object.values(C).sort((a,b)=>a[0].localeCompare(b[0])).map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[3])}</td><td><span class="dot" style="background:${G[c[4]][1]}"></span>${esc(G[c[4]][0])}</td></tr>`).join('');
+
+const gl=document.getElementById('gl');let glPin=null;
+function glShow(b){const g=GL[b.dataset.g];if(!g)return;document.querySelectorAll('.term.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ gl.innerHTML=`<b>${esc(g[0])}</b>${esc(g[1])}`;gl.classList.add('show');
+ const r=b.getBoundingClientRect(),w=gl.offsetWidth,h=gl.offsetHeight;let l=r.left+scrollX;l=Math.max(scrollX+16,Math.min(l,scrollX+document.documentElement.clientWidth-w-16));
+ let t=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)t=r.top+scrollY-h-8;gl.style.left=l+'px';gl.style.top=t+'px';}
+function glHide(){gl.classList.remove('show');document.querySelectorAll('.term.on').forEach(x=>x.classList.remove('on'));glPin=null;}
+document.addEventListener('mouseover',e=>{const b=e.target.closest?.('.term');if(b&&!glPin)glShow(b);});
+document.addEventListener('mouseout',e=>{const b=e.target.closest?.('.term');if(b&&!glPin&&!b.contains(e.relatedTarget))glHide();});
+document.addEventListener('click',e=>{const b=e.target.closest?.('.term');if(b){e.preventDefault();e.stopPropagation();if(glPin===b)return glHide();glShow(b);glPin=b;}else if(glPin)glHide();},true);
+document.addEventListener('focusin',e=>{const b=e.target.closest?.('.term');if(b)glShow(b);});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('.term')&&!glPin)glHide();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')glHide();});
+addEventListener('scroll',()=>{if(gl.classList.contains('show')&&!glPin)glHide();},{passive:true});
+document.getElementById('gloss').innerHTML=Object.values(GL).sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('');
+function route(){const h=location.hash.slice(1);if(E[h]){open(h);pinned=null;hide();document.getElementById('elections').scrollIntoView();}}
+open('france');window.addEventListener('hashchange',route);route();
+})().catch(err => {
+  console.error(err);
+  const p = document.createElement('p');
+  p.className = 'band';
+  p.textContent = 'The election data could not be loaded. Please reload the page.';
+  document.body.prepend(p);
+});

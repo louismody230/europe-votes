@@ -1,0 +1,15 @@
+{
+  "name": "europe-votes",
+  "private": true,
+  "type": "module",
+  "description": "A plain-language guide to national elections across the EU and what they mean for Europe",
+  "scripts": {
+    "build:map": "node scripts/build-map.mjs",
+    "serve": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

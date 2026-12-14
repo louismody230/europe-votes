@@ -1,0 +1,332 @@
+{
+ "france": {
+  "name": "France",
+  "title": "France 2027",
+  "lead": "Macron cannot run again. The hard-right National Rally leads every poll; a [[runoff|run-off]] decides.",
+  "facts": [
+   [
+    "Votes",
+    "18 Apr and 2 May 2027"
+   ],
+   [
+    "Electing",
+    "President, [[semipres|semi-presidential system]]"
+   ],
+   [
+    "Share of EU citizens",
+    "about 15%"
+   ]
+  ],
+  "polls": [
+   [
+    "Jordan Bardella · RN",
+    35.4
+   ],
+   [
+    "Marine Le Pen · RN",
+    34
+   ],
+   [
+    "Jean-Luc Mélenchon · LFI",
+    16.5
+   ],
+   [
+    "Édouard Philippe · Horizons",
+    14.7
+   ],
+   [
+    "Raphaël Glucksmann · PS/PP",
+    12
+   ],
+   [
+    "David Lisnard · NE",
+    11.3
+   ],
+   [
+    "Gabriel Attal · RE",
+    8.7
+   ],
+   [
+    "Bruno Retailleau · LR",
+    7.6
+   ]
+  ],
+  "src": "First-round [[polls|poll average]] per candidate across tested scenarios, <a href=\"https://politpro.eu/en/france/presidential-election\">PolitPro</a>, 6 Dec 2026. Only one of Bardella or Le Pen will run.",
+  "stakes": [
+   [
+    "Ukraine and defence",
+    3,
+    "France is the EU’s only nuclear power and a leading backer of Ukraine. A National Rally ([[pfe|Patriots]]) president could slow new aid, which needs [[unanimity|unanimity]]."
+   ],
+   [
+    "EU budget 2028–2034",
+    3,
+    "The next [[mff|long-term budget]] needs all 27 votes. A new French president would negotiate it in the [[euco|European Council]]."
+   ],
+   [
+    "Migration and EU law",
+    2,
+    "The National Rally has floated a referendum on immigration that could clash with EU rules, which the [[commission|European Commission]] enforces."
+   ],
+   [
+    "Trade",
+    2,
+    "France already leads resistance to the [[mercosur|Mercosur deal]]; that would harden."
+   ]
+  ],
+  "scen": [
+   [
+    "Hard-right win",
+    "France stays in the EU but blocks or slows decisions on the budget, migration and Ukraine."
+   ],
+   [
+    "Centrist or centre-left win",
+    "Continuity: France stays a driver of European defence and integration."
+   ]
+  ]
+ },
+ "italy": {
+  "name": "Italy",
+  "title": "Italy 2027",
+  "lead": "Meloni wants a second term. Both camps poll right at the 42% needed for a [[bonus|majority bonus]].",
+  "facts": [
+   [
+    "Vote",
+    "by 22 Dec 2027"
+   ],
+   [
+    "Electing",
+    "Parliament"
+   ],
+   [
+    "Share of EU citizens",
+    "about 13%"
+   ]
+  ],
+  "polls": [
+   [
+    "Brothers of Italy · Meloni",
+    27.7
+   ],
+   [
+    "Democratic Party · Schlein",
+    20.4
+   ],
+   [
+    "Five Star · Conte",
+    12.5
+   ],
+   [
+    "Forza Italia · Tajani",
+    7.2
+   ],
+   [
+    "National Future · Vannacci",
+    7.1
+   ],
+   [
+    "Greens and Left",
+    6.2
+   ],
+   [
+    "League · Salvini",
+    5.7
+   ],
+   [
+    "Action · Calenda",
+    3
+   ]
+  ],
+  "src": "<a href=\"https://en.wikipedia.org/wiki/Next_Italian_general_election\">Wikipedia</a> citing PolitPro, 25 Oct 2026. Blocs: centre-right 43.1%, centre-left 42.9%.",
+  "stakes": [
+   [
+    "Bridge to the right",
+    2,
+    "Meloni works with the EU mainstream while leading the national-conservative [[ecr|ECR]]. Her result shows whether that model lasts."
+   ],
+   [
+    "Migration deals",
+    2,
+    "Italy pushes for offshore asylum centres and deals with North African states, now copied by other EU countries."
+   ],
+   [
+    "EU budget and debt",
+    2,
+    "Italy is the biggest user of the [[rrf|recovery fund]] and wants joint EU borrowing to continue."
+   ]
+  ],
+  "scen": [
+   [
+    "Centre-right wins the bonus",
+    "Meloni continues with a stronger hand in Brussels."
+   ],
+   [
+    "Centre-left wins",
+    "Italy moves back to the centre-left ([[sd|S&D]]); its candidate is chosen in a primary in February 2027."
+   ],
+   [
+    "No bloc reaches 42%",
+    "Seats are split proportionally; a broad or unstable [[coalition|coalition]] is likely."
+   ]
+  ]
+ },
+ "poland": {
+  "name": "Poland",
+  "title": "Poland 2027",
+  "lead": "Tusk’s party leads, but the right-wing parties together come close to a majority in the [[sejm|Sejm]].",
+  "facts": [
+   [
+    "Vote",
+    "autumn 2027, by 11 Nov"
+   ],
+   [
+    "Electing",
+    "Parliament"
+   ],
+   [
+    "Share of EU citizens",
+    "about 8%"
+   ]
+  ],
+  "polls": [
+   [
+    "Civic Coalition · Tusk",
+    33.2
+   ],
+   [
+    "Law and Justice · PiS",
+    22.1
+   ],
+   [
+    "Confederation",
+    13.9
+   ],
+   [
+    "Crown Confederation · Braun",
+    8.4
+   ],
+   [
+    "The Left",
+    6.5
+   ],
+   [
+    "Development Plus · Morawiecki",
+    4.9
+   ],
+   [
+    "Together · Razem",
+    4.5
+   ],
+   [
+    "People’s Party · PSL",
+    3.8
+   ]
+  ],
+  "src": "<a href=\"https://politpro.eu/en/poland/parliamentary-election\">PolitPro</a> election trend, 13 Dec 2026. Parties below 5% win no seats ([[threshold|threshold]]).",
+  "stakes": [
+   [
+    "Ukraine",
+    3,
+    "Poland is Ukraine’s main gateway for weapons and aid. A right-wing government would stay pro-Ukraine but tougher on refugees and grain imports."
+   ],
+   [
+    "Rule of law and EU funds",
+    3,
+    "EU funds were frozen over court reforms under the last Law and Justice ([[ecr|ECR]]) government. A return could reopen that fight over the [[ruleoflaw|rule of law]]."
+   ],
+   [
+    "Climate rules",
+    2,
+    "Poland relies on coal and resists the new [[ets2|carbon price for homes and transport]]."
+   ]
+  ],
+  "scen": [
+   [
+    "Tusk keeps power",
+    "Poland stays a pro-EU heavyweight, but President Nawrocki can still [[veto|veto]] laws."
+   ],
+   [
+    "Right-wing majority",
+    "Law and Justice with one or both Confederation parties: more clashes with Brussels on migration and climate."
+   ]
+  ]
+ },
+ "spain": {
+  "name": "Spain",
+  "title": "Spain after the vote",
+  "lead": "The centre-right PP won on 29 November 2026 but needs the hard-right Vox to pass the [[investiture|investiture vote]].",
+  "facts": [
+   [
+    "Voted",
+    "29 Nov 2026"
+   ],
+   [
+    "Majority",
+    "176 of 350 seats"
+   ],
+   [
+    "Share of EU citizens",
+    "about 11%"
+   ]
+  ],
+  "seats": 1,
+  "polls": [
+   [
+    "People’s Party · Feijóo",
+    132
+   ],
+   [
+    "Socialists · PSOE",
+    116
+   ],
+   [
+    "Vox · Abascal",
+    52
+   ],
+   [
+    "ERC",
+    11
+   ],
+   [
+    "Frente Amplio",
+    10
+   ],
+   [
+    "EH Bildu",
+    7
+   ],
+   [
+    "Junts",
+    5
+   ]
+  ],
+  "src": "Seats won, provisional, <a href=\"https://blogs.lse.ac.uk/europpblog/2026/12/01/what-happened-in-spains-2026-general-election/\">LSE EUROPP</a>. PP and Vox together: 184.",
+  "stakes": [
+   [
+    "Balance at Europe’s table",
+    3,
+    "With Spain in the [[epp|EPP]] camp, 13 of 27 leaders in the [[euco|European Council]] would be centre-right and only two centre-left ([[sd|S&D]])."
+   ],
+   [
+    "Migration",
+    2,
+    "Vox ([[pfe|Patriots]]) wants “remigration”; a Vox minister could push Spain to the hard line in EU migration talks in the [[council|Council of the EU]]."
+   ],
+   [
+    "Climate and energy",
+    1,
+    "Spain leads on solar and wind; a new government may slow but is unlikely to reverse this."
+   ]
+  ],
+  "scen": [
+   [
+    "PP–Vox coalition",
+    "The likeliest outcome: the first hard-right party in Spain’s national government since democracy returned."
+   ],
+   [
+    "PP minority with Vox support",
+    "Vox stays out of the cabinet but sets conditions from outside."
+   ]
+  ]
+ }
+}

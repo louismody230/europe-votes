@@ -1,0 +1,157 @@
+[
+ {
+  "id": "euco",
+  "term": "European Council",
+  "text": "The 27 presidents and prime ministers, plus the Council’s president (António Costa) and the Commission president. It sets the EU’s direction and settles the biggest questions, usually by consensus."
+ },
+ {
+  "id": "council",
+  "term": "Council of the EU",
+  "text": "Ministers from the 27 governments, meeting by topic, such as all farm ministers. Together with the European Parliament it passes EU laws. Not the same as the European Council."
+ },
+ {
+  "id": "ep",
+  "term": "European Parliament",
+  "text": "720 members elected directly by EU citizens every five years; the last vote was in June 2024, the next is in 2029. It passes laws and the budget together with the Council of the EU."
+ },
+ {
+  "id": "commission",
+  "term": "European Commission",
+  "text": "The EU’s executive, with one commissioner per country, led by Ursula von der Leyen. It proposes laws and checks that countries follow them."
+ },
+ {
+  "id": "qmv",
+  "term": "Qualified majority",
+  "text": "The normal voting rule in the Council of the EU: at least 15 of 27 countries that together hold at least 65% of EU citizens."
+ },
+ {
+  "id": "unanimity",
+  "term": "Unanimity and veto",
+  "text": "Some decisions need all 27 governments: the long-term budget, foreign policy, sanctions, taxes and new members. A single government can block them."
+ },
+ {
+  "id": "blocking",
+  "term": "Blocking minority",
+  "text": "At least four countries that together hold more than 35% of EU citizens can stop a decision taken by qualified majority."
+ },
+ {
+  "id": "mff",
+  "term": "EU long-term budget",
+  "text": "Officially the Multiannual Financial Framework. It fixes EU spending for seven years. The next one runs 2028 to 2034 and needs all 27 governments plus the European Parliament."
+ },
+ {
+  "id": "groups",
+  "term": "Political families",
+  "text": "National parties join Europe-wide families that sit together in the European Parliament. They are the easiest way to compare governments across countries."
+ },
+ {
+  "id": "epp",
+  "term": "EPP",
+  "text": "European People’s Party: centre-right Christian democrats and conservatives, the largest family. Members include Germany’s CDU and Poland’s Civic Coalition."
+ },
+ {
+  "id": "sd",
+  "term": "S&D",
+  "text": "Socialists and Democrats: centre-left social democrats, the second-largest family. Members include Spain’s PSOE and Germany’s SPD."
+ },
+ {
+  "id": "renew",
+  "term": "Renew Europe",
+  "text": "Liberals and centrists, including Macron’s Renaissance and the Dutch D66."
+ },
+ {
+  "id": "ecr",
+  "term": "ECR",
+  "text": "European Conservatives and Reformists: national conservatives who want a looser EU, including Italy’s Brothers of Italy and Poland’s Law and Justice."
+ },
+ {
+  "id": "pfe",
+  "term": "Patriots for Europe",
+  "text": "Hard-right family founded in 2024. Members include France’s National Rally, Spain’s Vox and Czechia’s ANO. Wants to move powers back from Brussels to national capitals."
+ },
+ {
+  "id": "left",
+  "term": "The Left",
+  "text": "Radical-left family, including France Unbowed and Italy’s Five Star Movement."
+ },
+ {
+  "id": "greens",
+  "term": "Greens/EFA",
+  "text": "Green parties and regional parties such as Catalonia’s ERC."
+ },
+ {
+  "id": "na",
+  "term": "Non-aligned",
+  "text": "Parties or leaders that belong to no European family, such as independent presidents."
+ },
+ {
+  "id": "runoff",
+  "term": "Run-off",
+  "text": "A second round between the top two candidates, held when no one wins more than half the votes in the first round."
+ },
+ {
+  "id": "threshold",
+  "term": "Electoral threshold",
+  "text": "The minimum share of votes a party needs to win any seats. In Poland it is 5% for parties and 8% for alliances."
+ },
+ {
+  "id": "bonus",
+  "term": "Majority bonus",
+  "text": "Extra seats given to the winner so it can govern. Under Italy’s new law, a bloc above 42% gets 70 extra seats in the Chamber."
+ },
+ {
+  "id": "coalition",
+  "term": "Coalition",
+  "text": "When no party wins a majority, several parties agree to govern together and share the ministries."
+ },
+ {
+  "id": "investiture",
+  "term": "Investiture vote",
+  "text": "In Spain a new prime minister needs parliament’s backing: 176 of 350 votes in the first round, or more yes than no votes in a second round."
+ },
+ {
+  "id": "caretaker",
+  "term": "Caretaker government",
+  "text": "The outgoing government, which stays in office with limited powers until a new one is sworn in."
+ },
+ {
+  "id": "ruleoflaw",
+  "term": "Rule of law",
+  "text": "Independent courts, free media and fair elections. The EU can freeze money for countries that undermine them, as it did with Poland and Hungary."
+ },
+ {
+  "id": "rrf",
+  "term": "Recovery fund",
+  "text": "NextGenerationEU, a €750 billion package agreed in 2020 after Covid and paid for by joint EU borrowing. Italy is its largest recipient."
+ },
+ {
+  "id": "mercosur",
+  "term": "Mercosur deal",
+  "text": "A trade agreement between the EU and Brazil, Argentina, Uruguay and Paraguay. Farmers in France and elsewhere oppose it."
+ },
+ {
+  "id": "ets2",
+  "term": "Carbon price for homes and transport",
+  "text": "A new EU carbon price on heating fuel and petrol, known as ETS2, due to start later this decade."
+ },
+ {
+  "id": "veto",
+  "term": "Presidential veto",
+  "text": "In Poland the president can block a law; parliament needs three fifths of votes to override him."
+ },
+ {
+  "id": "semipres",
+  "term": "Semi-presidential system",
+  "text": "France’s president is elected directly for five years, leads foreign and defence policy and represents France in the European Council. A prime minister runs day-to-day government."
+ },
+ {
+  "id": "sejm",
+  "term": "Sejm",
+  "text": "The lower house of Poland’s parliament, with 460 seats. The government needs a majority there."
+ },
+ {
+  "id": "polls",
+  "term": "Poll average",
+  "text": "Combines many polls to smooth out the swings of any single one."
+ }
+]

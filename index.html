@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europe Votes</title>
+<meta name="claude:search" content="Europe Votes is a prototype website that explains upcoming national elections in EU countries to ordinary citizens. A light blue political map of Europe shows the 27 member states; hovering a country reveals who governs it, and yellow stars mark countries voting soon. Below are a compact election calendar and guides for France, Italy, Poland and Spain. It resembles a minimalist news explainer or election guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="gl" id="gl" role="tooltip"></div>
+<nav><div class="wrap"><b><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Europe Votes</b><a href="#how">How it works</a><a href="#coming-up">Coming up</a><a href="#elections">Elections</a><a href="#table">Europe’s table</a></div></nav>
+
+<section class="band hero"><div class="mapbox" id="mapbox">
+ <h1>Who governs Europe, and who votes next<span id="how">Hover over a country to see who runs it.</span></h1>
+ <svg class="map" id="map" viewBox="0 0 1000 900" role="group" aria-label="Map of Europe with the 27 EU member states"></svg>
+ <div class="tip" id="tip" role="status"></div>
+</div>
+<p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg> votes in the next twelve months</p>
+</section>
+
+<section class="band" id="how"><div class="wrap">
+ <h2>How a national vote reaches Brussels</h2>
+ <ol class="steps">
+  <li><b>You vote</b>in a national election, for a parliament or a president.</li>
+  <li><b>A government forms</b>often a <button type="button" class="term" data-g="coalition">coalition</button> of several parties.</li>
+  <li><b>It takes a seat at Europe’s table</b>The leader joins the <button type="button" class="term" data-g="euco">European Council</button>, ministers join the <button type="button" class="term" data-g="council">Council of the EU</button>.</li>
+  <li><b>Europe decides</b>Laws need the Council and the <button type="button" class="term" data-g="ep">European Parliament</button>, which you elect separately; the <button type="button" class="term" data-g="commission">Commission</button> proposes them.</li>
+ </ol>
+ <p class="hint" style="text-align:left">Underlined words explain themselves when you point at or tap them.</p>
+</div></section>
+
+<section class="band" id="coming-up"><div class="wrap">
+ <h2>Coming up</h2>
+ <div class="list" id="cal"></div>
+</div></section>
+
+<section class="band" id="elections"><div class="wrap">
+ <h2>Election guides</h2>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="guide"></div>
+</div></section>
+
+<section class="band" id="table"><div class="wrap">
+ <h2>Europe’s table</h2>
+ <p class="lead">The 27 leaders in the <button type="button" class="term" data-g="euco">European Council</button>, by <button type="button" class="term" data-g="groups">political family</button>.</p>
+ <div class="seats" id="seats"></div>
+ <div class="legend" id="legend"></div>
+ <details class="more"><summary>How decisions are made</summary>
+  <div class="rules">
+   <div><strong>27 of 27</strong>The budget, sanctions and new members need <button type="button" class="term" data-g="unanimity">unanimity</button>. One veto stops them.</div>
+   <div><strong>55% + 65%</strong>Most laws pass the <button type="button" class="term" data-g="council">Council of the EU</button> by <button type="button" class="term" data-g="qmv">qualified majority</button>: 15 countries holding 65% of EU citizens.</div>
+   <div><strong>35%</strong>Four countries with over 35% of citizens form a <button type="button" class="term" data-g="blocking">blocking minority</button>. France, Italy and Poland alone hold about 36%.</div>
+  </div>
+ </details>
+ <details class="more"><summary>All 27 leaders</summary>
+  <div class="scroll"><table class="stack" id="council"><thead><tr><th>Country</th><th>Leader</th><th>Party</th><th>Family</th></tr></thead><tbody></tbody></table></div>
+ </details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>Europe Votes is a non-commercial project. Data last updated <span id="updated"></span>. Leaders as of December 2026 (<a href="https://en.wikipedia.org/wiki/European_Council">Wikipedia</a>); Spain’s Pedro Sánchez stays until a new government is sworn in. Polls: <a href="https://politpro.eu/en">PolitPro</a>, Wikipedia. Analysis drawn on <a href="https://carnegieendowment.org/research/2026/09/how-europes-2027-elections-could-test-eu-governance">Carnegie Europe</a>, <a href="https://blogs.lse.ac.uk/europpblog/2026/12/01/what-happened-in-spains-2026-general-election/">LSE EUROPP</a>, <a href="https://iep-berlin.de/en/projects/future-of-european-integration/eu-election-monitor/">IEP</a>. Voting rules: <a href="https://www.consilium.europa.eu/en/council-eu/voting-system/">Council of the EU</a>. Population shares are approximate (Eurostat 2025).</p>
+ <details class="more"><summary>Glossary A–Z</summary><dl class="gloss" id="gloss"></dl></details>
+ <p>“What’s at stake” texts and ratings are editorial drafts written with Claude and need human review. Map: Natural Earth via world-atlas.</p>
+</div></footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
