@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europe Votes</title>
-<meta name="claude:search" content="Europe Votes is a prototype website that explains upcoming national elections in EU countries to ordinary citizens. A light blue political map of Europe shows the 27 member states; hovering a country reveals who governs it, and yellow stars mark countries voting soon. Below are a compact election calendar and guides for France, Italy, Poland and Spain. It resembles a minimalist news explainer or election guide.">
+<meta name="claude:search" content="Europe Votes is a prototype website that explains upcoming national elections in EU countries to ordinary citizens. A rotatable light blue 3D globe centred on Europe shows the 27 member states; hovering or tapping a country reveals who governs it, and yellow stars mark countries voting soon. Below are a compact election calendar and guides for France, Italy, Poland and Spain. It resembles a minimalist news explainer or election guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,8 +17,9 @@
 <nav><div class="wrap"><b><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Europe Votes</b><a href="#how">How it works</a><a href="#coming-up">Coming up</a><a href="#elections">Elections</a><a href="#table">Europe’s table</a></div></nav>
 
 <section class="band hero" id="europe"><div class="mapbox" id="mapbox">
- <h1>Who governs Europe, and who votes next<span id="maphint">Hover over a country to see who runs it.</span></h1>
- <svg class="map" id="map" viewBox="0 0 1000 900" role="group" aria-label="Map of Europe with the 27 EU member states"></svg>
+ <h1>Who governs Europe, and who votes next<span id="maphint">Drag to turn the globe. Hover over a country to see who runs it.</span></h1>
+ <canvas class="globe" id="globe" tabindex="0" role="img" aria-label="Globe with the 27 EU member states in light blue. Drag or use the arrow keys to turn it, plus and minus to zoom. To read about a country, use the country list below the globe."></canvas>
+ <div class="gctl" role="group" aria-label="Globe controls"><button type="button" class="home" id="g-home" hidden>Back to Europe</button><button type="button" id="g-in" aria-label="Zoom in">+</button><button type="button" id="g-out" aria-label="Zoom out">−</button></div>
  <div class="tip" id="tip" role="status"></div>
 </div>
 <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg> votes in the next twelve months</p>
@@ -67,9 +68,13 @@
 <footer class="band"><div class="wrap">
  <p>Europe Votes is a non-commercial project. Data last updated <span id="updated"></span>. Leaders as of December 2026 (<a href="https://en.wikipedia.org/wiki/European_Council">Wikipedia</a>); Spain’s Pedro Sánchez stays until a new government is sworn in. Polls: <a href="https://politpro.eu/en">PolitPro</a>, Wikipedia. Analysis drawn on <a href="https://carnegieendowment.org/research/2026/09/how-europes-2027-elections-could-test-eu-governance">Carnegie Europe</a>, <a href="https://blogs.lse.ac.uk/europpblog/2026/12/01/what-happened-in-spains-2026-general-election/">LSE EUROPP</a>, <a href="https://iep-berlin.de/en/projects/future-of-european-integration/eu-election-monitor/">IEP</a>. Voting rules: <a href="https://www.consilium.europa.eu/en/council-eu/voting-system/">Council of the EU</a>. Population shares are approximate (Eurostat 2025).</p>
  <details class="more" id="glossary"><summary>Glossary A–Z</summary><dl class="gloss" id="gloss"></dl></details>
- <p>“What’s at stake” texts and ratings are editorial drafts written with Claude and need human review. Map: Natural Earth via world-atlas.</p>
+ <p>“What’s at stake” texts and ratings are editorial drafts written with Claude and need human review. Globe: Natural Earth via world-atlas, drawn with d3-geo.</p>
 </div></footer>
 
+<script src="assets/vendor/d3-array.min.js"></script>
+<script src="assets/vendor/d3-geo.min.js"></script>
+<script src="assets/vendor/topojson-client.min.js"></script>
+<script src="assets/globe.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
