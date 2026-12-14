@@ -44,12 +44,14 @@ npm run build:map
 
 The site is served by GitHub Pages from the `main` branch (Settings → Pages → Deploy from a branch → `main`, folder `/`).
 
-## Planned: automatic updates
+## Automatic updates
 
-1. A scheduled GitHub Action pulls heads of government and election dates from Wikidata and opens a pull request when something changed.
-2. A weekly review by Claude checks for news and drafts updates to the “What's at stake” texts, also as a pull request.
+Two jobs keep the data fresh. Neither publishes anything by itself: each opens a pull request, and only a merge puts it live.
 
-Nothing goes live without a human approving the pull request.
+1. **Daily data check** (`.github/workflows/daily-data-check.yml`, every morning): `scripts/update-leaders.mjs` compares each country's leader with Wikidata. If one changed, it opens a pull request titled “Data check: a leader changed”. Party and European family must then be checked by hand. Run it manually from the Actions tab with “Run workflow”.
+2. **Weekly review by Claude** (Mondays): a scheduled Claude session checks the news for upcoming elections, updates polls, dates and the “What's at stake” texts with sources, and opens a pull request.
+
+For the daily job to open pull requests, this must be switched on once: Settings → Actions → General → Workflow permissions → “Allow GitHub Actions to create and approve pull requests”.
 
 ## Sources and licences
 

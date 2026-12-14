@@ -1,0 +1,83 @@
+// Daily check: compares the leader of each EU country in data/countries.json with Wikidata.
+// Countries represented by their president (France, Lithuania, Romania, Cyprus) are checked
+// against the head of state, all others against the head of government.
+//
+// If a leader changed, the script updates the name in countries.json and writes a report that
+// becomes the pull request text. Party and European family are NOT changed automatically:
+// the report asks for them to be checked by hand.
+//
+// Usage: node scripts/update-leaders.mjs [--report path] [--fixture sparql-result.json]
+import fs from 'fs';
+
+const QID = { AT:'Q40', BE:'Q31', BG:'Q219', HR:'Q224', CY:'Q229', CZ:'Q213', DK:'Q35', EE:'Q191', FI:'Q33', FR:'Q142', DE:'Q183', GR:'Q41', HU:'Q28', IE:'Q27', IT:'Q38', LV:'Q211', LT:'Q37', LU:'Q32', MT:'Q233', NL:'Q55', PL:'Q36', PT:'Q45', RO:'Q218', SK:'Q214', SI:'Q215', ES:'Q29', SE:'Q34' };
+const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
+const reportPath = arg('--report'), fixture = arg('--fixture');
+const file = new URL('../data/countries.json', import.meta.url);
+const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+
+const query = `SELECT ?country ?prop ?person ?personLabel ?rank WHERE {
+  VALUES ?country { ${Object.values(QID).map(q => 'wd:' + q).join(' ')} }
+  { ?country p:P6 ?st . ?st ps:P6 ?person . BIND("P6" AS ?prop) }
+  UNION
+  { ?country p:P35 ?st . ?st ps:P35 ?person . BIND("P35" AS ?prop) }
+  ?st wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  FILTER NOT EXISTS { ?st pq:P582 ?end }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}`;
+
+async function sparql() {
+  if (fixture) return JSON.parse(fs.readFileSync(fixture, 'utf8'));
+  const url = 'https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(query);
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const r = await fetch(url, { headers: { 'User-Agent': 'europe-votes-data-check/1.0 (GitHub Actions)', Accept: 'application/sparql-results+json' } });
+    if (r.ok) return r.json();
+    console.error(`Wikidata answered ${r.status}, attempt ${attempt}`);
+    await new Promise(res => setTimeout(res, 5000 * attempt));
+  }
+  throw new Error('Wikidata did not answer');
+}
+
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const byQid = Object.fromEntries(Object.entries(QID).map(([iso, q]) => [q, iso]));
+
+const res = await sparql();
+const found = {}; // iso -> { P6: [{name, preferred}], P35: [...] }
+for (const b of res.results.bindings) {
+  const iso = byQid[b.country.value.split('/').pop()];
+  if (!iso) continue;
+  const name = b.personLabel?.value;
+  if (!name || /^Q\d+$/.test(name)) continue; // no English label
+  ((found[iso] ??= {})[b.prop.value] ??= []).push({ name, preferred: b.rank.value.endsWith('PreferredRank') });
+}
+
+const changes = [], unclear = [];
+for (const c of data.countries) {
+  const prop = /president/i.test(c.role) ? 'P35' : 'P6';
+  let cands = found[c.id]?.[prop] ?? [];
+  if (cands.some(x => x.preferred)) cands = cands.filter(x => x.preferred);
+  const names = [...new Set(cands.map(x => x.name))];
+  if (!names.length) { unclear.push(`${c.name}: Wikidata lists no current ${prop === 'P6' ? 'head of government' : 'head of state'}.`); continue; }
+  if (names.some(n => norm(n) === norm(c.leader))) continue;
+  if (names.length > 1) { unclear.push(`${c.name}: Wikidata lists several (${names.join(', ')}); site says ${c.leader}.`); continue; }
+  changes.push({ country: c.name, from: c.leader, to: names[0] });
+  c.leader = names[0];
+}
+
+if (changes.length) {
+  data.meta.updated = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
+}
+
+const lines = [];
+if (changes.length) {
+  lines.push('## Leaders that changed', '', '| Country | Before | Now (Wikidata) |', '| --- | --- | --- |');
+  for (const x of changes) lines.push(`| ${x.country} | ${x.from} | ${x.to} |`);
+  lines.push('', '**Before merging, check by hand** for each country above: `role`, `party` and `family` in `data/countries.json`, and whether the calendar or an election guide needs an update.');
+}
+if (unclear.length) lines.push('', '## Could not check', '', ...unclear.map(u => '- ' + u));
+lines.push('', '_Automatic daily check against [Wikidata](https://www.wikidata.org). Nothing goes live until this pull request is merged._');
+const report = lines.join('\n');
+console.log(changes.length ? `${changes.length} change(s)` : 'No leader changes', unclear.length ? `, ${unclear.length} unclear` : '');
+console.log(report);
+if (reportPath) fs.writeFileSync(reportPath, report + '\n');
