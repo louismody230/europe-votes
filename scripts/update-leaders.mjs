@@ -15,24 +15,37 @@ const reportPath = arg('--report'), fixture = arg('--fixture');
 const file = new URL('../data/countries.json', import.meta.url);
 const data = JSON.parse(fs.readFileSync(file, 'utf8'));
 
-const query = `SELECT ?country ?prop ?person ?personLabel ?rank WHERE {
-  VALUES ?country { ${Object.values(QID).map(q => 'wd:' + q).join(' ')} }
-  { ?country p:P6 ?st . ?st ps:P6 ?person . BIND("P6" AS ?prop) }
-  UNION
-  { ?country p:P35 ?st . ?st ps:P35 ?person . BIND("P35" AS ?prop) }
-  ?st wikibase:rank ?rank .
+// Each branch gets its own country list and filters: joined after the UNION, they make Wikidata
+// scan all statements and time out.
+const VALUES = `VALUES ?country { ${Object.values(QID).map(q => 'wd:' + q).join(' ')} }`;
+const query = `SELECT ?country ?prop ?personLabel ?rank WHERE {
+  {
+    ${VALUES}
+    ?country p:P6 ?st . ?st ps:P6 ?person ; wikibase:rank ?rank .
+    FILTER NOT EXISTS { ?st pq:P582 ?end }
+    BIND("P6" AS ?prop)
+  } UNION {
+    ${VALUES}
+    ?country p:P35 ?st . ?st ps:P35 ?person ; wikibase:rank ?rank .
+    FILTER NOT EXISTS { ?st pq:P582 ?end }
+    BIND("P35" AS ?prop)
+  }
   FILTER(?rank != wikibase:DeprecatedRank)
-  FILTER NOT EXISTS { ?st pq:P582 ?end }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+  OPTIONAL { ?person rdfs:label ?personLabel . FILTER(LANG(?personLabel) = "en") }
 }`;
 
 async function sparql() {
   if (fixture) return JSON.parse(fs.readFileSync(fixture, 'utf8'));
   const url = 'https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(query);
   for (let attempt = 1; attempt <= 3; attempt++) {
-    const r = await fetch(url, { headers: { 'User-Agent': 'europe-votes-data-check/1.0 (GitHub Actions)', Accept: 'application/sparql-results+json' } });
-    if (r.ok) return r.json();
-    console.error(`Wikidata answered ${r.status}, attempt ${attempt}`);
+    let r;
+    try {
+      r = await fetch(url, { headers: { 'User-Agent': 'europe-votes-data-check/1.0 (GitHub Actions)', Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(70000) });
+      if (r.ok) return r.json();
+      console.error(`Wikidata answered ${r.status}, attempt ${attempt}: ${(await r.text()).slice(0, 300)}`);
+    } catch (e) {
+      console.error(`Wikidata request failed, attempt ${attempt}: ${e.message}`);
+    }
     await new Promise(res => setTimeout(res, 5000 * attempt));
   }
   throw new Error('Wikidata did not answer');
