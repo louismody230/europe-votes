@@ -45,6 +45,21 @@
   "text": "National parties join Europe-wide families that sit together in the European Parliament. They are the easiest way to compare governments across countries."
  },
  {
+  "id": "lr",
+  "term": "Left and right",
+  "text": "A simplified scale for comparing parties, mainly about the economy and society. A second divide cuts across it: more Europe or less. The centre-left (S&D), the liberals (Renew) and the centre-right (EPP) are broadly pro-EU; doubts about the EU grow towards both ends. Many parties mix positions, for example left on the economy but strict on migration."
+ },
+ {
+  "id": "leftwing",
+  "term": "Left (in EU politics)",
+  "text": "Usually means a bigger role for the state: stronger welfare and workers’ rights, more public investment paid for by higher taxes on top incomes and wealth, and often faster climate action and a more liberal line on migration and social issues. At EU level the left pushes for common social standards and joint spending."
+ },
+ {
+  "id": "rightwing",
+  "term": "Right (in EU politics)",
+  "text": "Usually means a smaller role for the state: lower taxes, fewer rules for business, a tougher line on migration and crime, and more weight on tradition and national identity. At EU level the centre-right backs the single market and the EU; further right, parties want powers moved back from Brussels to national governments."
+ },
+ {
   "id": "epp",
   "term": "EPP",
   "text": "European People’s Party: centre-right Christian democrats and conservatives, the largest family. Members include Germany’s CDU and Poland’s Civic Coalition."
