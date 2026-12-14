@@ -8,8 +8,8 @@ A plain-language guide to national elections across the European Union, for peop
 - **How a national vote reaches Brussels**: four steps from the ballot box to EU decisions.
 - **Coming up**: a calendar of the next elections, each rated by its weight for Europe.
 - **Election guides**: polls, “What's at stake for Europe” and scenarios for France, Italy, Poland and Spain.
-- **Europe's table**: the 27 leaders in the European Council by political family, with the voting rules.
-- **Glossary**: 31 terms (European Council, qualified majority, run-off and more), explained on hover.
+- **Europe's table**: the 27 leaders in the European Council by political family, sorted from left to right (non-aligned leaders apart), with the voting rules. “Left” and “Right” explain themselves on hover.
+- **Glossary**: 34 terms (European Council, qualified majority, run-off and more), explained on hover.
 
 ## How it's built
 

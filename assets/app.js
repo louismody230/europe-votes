@@ -71,9 +71,14 @@ function open(k){const e=E[k];if(!e)return;
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.k);open(b.dataset.k);}});
 tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=keys.indexOf(document.activeElement.dataset.k);if(i<0)return;const n=keys.at((i+(e.key==='ArrowRight'?1:-1))%keys.length);document.getElementById('tab-'+n).focus();open(n);});
 
-const order=['EPP','RE','ECR','SD','PFE','NA'],cnt={};Object.values(C).forEach(c=>cnt[c[4]]=(cnt[c[4]]||0)+1);
-document.getElementById('seats').innerHTML=order.filter(k=>cnt[k]).map(k=>`<div class="${k==='RE'?'dk':''}" style="flex:${cnt[k]};background:${G[k][1]}" title="${esc(G[k][0])}">${cnt[k]}</div>`).join('');
-document.getElementById('legend').innerHTML=order.filter(k=>cnt[k]).map(k=>`<span><span class="dot" style="background:${G[k][1]}"></span>${term(`[[${GK[k]}|${esc(G[k][0])}]]`)}, ${esc(G[k][2])}</span>`).join('');
+// Europe's table: families sorted from left to right, as they sit in the European Parliament.
+// Non-aligned leaders have no place on that scale, so they stand apart at the end.
+const order=['LEFT','SD','GRN','RE','EPP','ECR','PFE'],cnt={};Object.values(C).forEach(c=>cnt[c[4]]=(cnt[c[4]]||0)+1);
+const lr=order.filter(k=>cnt[k]),onScale=lr.reduce((s,k)=>s+cnt[k],0);
+const seg=k=>`<button type="button" class="term seg${k==='RE'?' dk':''}" data-g="${GK[k]}" style="flex:${cnt[k]};background:${G[k][1]}" aria-label="${esc(G[k][0])}, ${esc(G[k][2])}: ${cnt[k]}">${cnt[k]}</button>`;
+document.getElementById('seats').innerHTML=`<div style="flex:${onScale}"><div class="seats">${lr.map(seg).join('')}</div><div class="axis"><span>← ${term('[[leftwing|Left]]')}</span><i></i><span>${term('[[rightwing|Right]]')} →</span></div></div>`
+ +(cnt.NA?`<div style="flex:${cnt.NA}"><div class="seats">${seg('NA')}</div><div class="axis na">${term('[[na|No family]]')}</div></div>`:'');
+document.getElementById('legend').innerHTML=[...lr,...(cnt.NA?['NA']:[])].map(k=>`<span><span class="dot" style="background:${G[k][1]}"></span>${term(`[[${GK[k]}|${esc(G[k][0])}]]`)}, ${esc(G[k][2])}</span>`).join('');
 document.querySelector('#council tbody').innerHTML=Object.values(C).sort((a,b)=>a[0].localeCompare(b[0])).map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[3])}</td><td><span class="dot" style="background:${G[c[4]][1]}"></span>${esc(G[c[4]][0])}</td></tr>`).join('');
 
 const gl=document.getElementById('gl');let glPin=null;
