@@ -6,14 +6,25 @@ const C = Object.fromEntries(cj.countries.map(c => [c.id, [c.name, c.leader, c.r
 const GL = Object.fromEntries(gj.map(g => [g.id, [g.term, g.text]]));
 const cal = kj.map(r => [r.when, r.title, r.stakes, r.text]);
 document.getElementById('updated').textContent = cj.meta.updated;
-if(matchMedia('(hover: none)').matches)document.getElementById('how').textContent='Tap a country to see who runs it.';
+const small = matchMedia('(max-width: 700px)'), touch = matchMedia('(hover: none)');
+const useSheet = () => small.matches || touch.matches;
+if (touch.matches) document.getElementById('maphint').textContent = 'Tap a country to see who runs it.';
+// Bottom sheet: on phones and touch screens, country details and glossary terms open here instead of in a floating box.
+const sheet = document.getElementById('sheet'), sheetB = document.getElementById('sheet-b');
+let sheetFrom = null;
+function openSheet(html, label) { sheetFrom = document.activeElement; sheetB.innerHTML = html; sheet.setAttribute('aria-label', label); sheet.hidden = false; sheet.scrollTop = 0; }
+function closeSheet() { if (sheet.hidden) return; sheet.hidden = true; svg.querySelectorAll('.c.on').forEach(p => p.classList.remove('on')); if (sheetFrom && sheetFrom.focus && document.contains(sheetFrom)) sheetFrom.focus({ preventScroll: true }); }
+document.getElementById('sheet-x').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+document.addEventListener('click', e => { if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('#map,#pick,.term')) closeSheet(); });
+sheet.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) closeSheet(); });
 const G={EPP:['EPP','var(--epp)','centre-right'],SD:['S&D','var(--sd)','centre-left'],RE:['Renew','var(--renew)','liberal'],ECR:['ECR','var(--ecr)','national conservative'],PFE:['Patriots','var(--pfe)','hard right'],LEFT:['Left','var(--left)','radical left'],GRN:['Greens','var(--green)','green'],NA:['Non-aligned','var(--na)','no European party']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const star=(x,y,r)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;p+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1);}return p+'Z';};
 const svg=document.getElementById('map'),box=document.getElementById('mapbox'),tip=document.getElementById('tip');
 const cen={};MAP.eu.forEach(e=>cen[e.id]=e.c);
 svg.innerHTML=`<path class="o" d="${MAP.other}"/>`+MAP.eu.map(e=>`<path class="c" id="c-${e.id}" data-id="${e.id}" tabindex="0" role="button" aria-label="${esc(C[e.id][0])}" d="${e.d}"/>`).join('')
- +`<circle class="hit" data-id="MT" cx="${cen.MT[0]}" cy="${cen.MT[1]}" r="12"/>`
+ +['LU','MT','CY'].map(id=>`<circle class="hit" data-id="${id}" cx="${cen[id][0]}" cy="${cen[id][1]}" r="24"/>`).join('')
  +MAP.eu.filter(e=>C[e.id][5]).map(e=>`<path class="st" d="${star(e.c[0],e.c[1],11)}"/>`).join('');
 let pinned=null;
 function fill(id){const c=C[id],g=G[c[4]];
@@ -25,10 +36,15 @@ function show(id,x,y){fill(id);hi(id);tip.classList.add('show');place(x,y);}
 function hide(){if(pinned)return;tip.classList.remove('show','pin');hi(null);}
 svg.addEventListener('pointermove',e=>{if(pinned||e.pointerType!=='mouse')return;const id=e.target.dataset?.id;if(!id)return hide();const b=box.getBoundingClientRect();show(id,e.clientX-b.left,e.clientY-b.top);});
 svg.addEventListener('pointerleave',hide);
-svg.addEventListener('click',e=>{const id=e.target.dataset?.id;if(!id){pinned=null;return hide();}pinned=id;const [x,y]=at(id);show(id,x,y);tip.classList.add('pin');});
-svg.addEventListener('focusin',e=>{const id=e.target.dataset?.id;if(!id)return;pinned=id;const [x,y]=at(id);show(id,x,y);tip.classList.add('pin');});
+function countrySheet(id){const c=C[id],g=G[c[4]];hi(id);
+ openSheet(`<h3>${esc(c[0])}</h3><p><b>${esc(c[1])}</b></p><p class="m">${esc(c[2])} · ${esc(c[3])}</p><p class="m"><span class="dot" style="background:${g[1]}"></span>${term(`[[${GK[c[4]]}|${esc(g[0])}]]`)}, ${esc(g[2])}</p>${c[5]?`<p>Next: ${esc(c[5])}</p>`:''}${c[6]?`<a class="go" href="#${c[6]}">Election guide</a>`:''}`, c[0]);}
+svg.addEventListener('click',e=>{const id=e.target.dataset?.id;if(id&&useSheet())return countrySheet(id);if(!id){pinned=null;return hide();}pinned=id;const [x,y]=at(id);show(id,x,y);tip.classList.add('pin');});
+svg.addEventListener('focusin',e=>{const id=e.target.dataset?.id;if(!id||useSheet())return;pinned=id;const [x,y]=at(id);show(id,x,y);tip.classList.add('pin');});
 svg.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=null;hide();}});
-document.addEventListener('click',e=>{if(pinned&&!box.contains(e.target)){pinned=null;hide();}});
+document.addEventListener('click',e=>{if(pinned&&!box.contains(e.target)&&!e.target.closest('#pick')){pinned=null;hide();}});
+const pick=document.getElementById('pick');
+pick.insertAdjacentHTML('beforeend',Object.entries(C).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([id,c])=>`<option value="${id}">${esc(c[0])}</option>`).join(''));
+pick.addEventListener('change',()=>{const id=pick.value;if(!id)return;if(useSheet())countrySheet(id);else{pinned=id;const [x,y]=at(id);show(id,x,y);tip.classList.add('pin');box.scrollIntoView({block:'center',behavior:'smooth'});}});
 
 const lv=n=>`<span class="lvl" aria-label="${['','Low','Medium','High'][n]} stakes for Europe">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
 const GK={EPP:'epp',SD:'sd',RE:'renew',ECR:'ecr',PFE:'pfe',LEFT:'left',GRN:'greens',NA:'na'};
@@ -66,15 +82,21 @@ function glShow(b){const g=GL[b.dataset.g];if(!g)return;document.querySelectorAl
  const r=b.getBoundingClientRect(),w=gl.offsetWidth,h=gl.offsetHeight;let l=r.left+scrollX;l=Math.max(scrollX+16,Math.min(l,scrollX+document.documentElement.clientWidth-w-16));
  let t=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)t=r.top+scrollY-h-8;gl.style.left=l+'px';gl.style.top=t+'px';}
 function glHide(){gl.classList.remove('show');document.querySelectorAll('.term.on').forEach(x=>x.classList.remove('on'));glPin=null;}
-document.addEventListener('mouseover',e=>{const b=e.target.closest?.('.term');if(b&&!glPin)glShow(b);});
+document.addEventListener('mouseover',e=>{if(useSheet())return;const b=e.target.closest?.('.term');if(b&&!glPin)glShow(b);});
 document.addEventListener('mouseout',e=>{const b=e.target.closest?.('.term');if(b&&!glPin&&!b.contains(e.relatedTarget))glHide();});
-document.addEventListener('click',e=>{const b=e.target.closest?.('.term');if(b){e.preventDefault();e.stopPropagation();if(glPin===b)return glHide();glShow(b);glPin=b;}else if(glPin)glHide();},true);
-document.addEventListener('focusin',e=>{const b=e.target.closest?.('.term');if(b)glShow(b);});
+document.addEventListener('click',e=>{const b=e.target.closest?.('.term');if(b){e.preventDefault();e.stopPropagation();if(useSheet()){glHide();const g=GL[b.dataset.g];if(g)openSheet(`<h3>${esc(g[0])}</h3><p>${esc(g[1])}</p>`,g[0]);return;}if(glPin===b)return glHide();glShow(b);glPin=b;}else if(glPin)glHide();},true);
+document.addEventListener('focusin',e=>{const b=e.target.closest?.('.term');if(b&&!useSheet()&&!sheet.contains(b))glShow(b);});
 document.addEventListener('focusout',e=>{if(e.target.closest?.('.term')&&!glPin)glHide();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')glHide();});
 addEventListener('scroll',()=>{if(gl.classList.contains('show')&&!glPin)glHide();},{passive:true});
 document.getElementById('gloss').innerHTML=Object.values(GL).sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('');
-function route(){const h=location.hash.slice(1);if(E[h]){open(h);pinned=null;hide();document.getElementById('elections').scrollIntoView();}}
+// Bottom tab bar (phones): highlight the section in view
+const tabLinks=[...document.querySelectorAll('.tabbar a')];
+const secs=tabLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+let ticking=false;
+function markTab(){ticking=false;let cur=0;secs.forEach((s,i)=>{const el=s.id==='glossary'?s.closest('footer'):s;if(el.getBoundingClientRect().top<innerHeight*.4)cur=i;});tabLinks.forEach((a,i)=>a.setAttribute('aria-current',i===cur));}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(markTab);}},{passive:true});markTab();
+function route(){const h=location.hash.slice(1);if(h==='glossary')document.getElementById('glossary').open=true;if(E[h]){open(h);pinned=null;hide();document.getElementById('elections').scrollIntoView();}}
 open('france');window.addEventListener('hashchange',route);route();
 })().catch(err => {
   console.error(err);
