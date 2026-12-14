@@ -51,7 +51,11 @@ async function sparql() {
   throw new Error('Wikidata did not answer');
 }
 
-const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+// Same person if the full name matches, or the surname matches: first names are often spelled
+// differently across sources (Nikos / Nicos Christodoulides).
+const surname = s => norm(s.trim().split(/\s+/).pop());
+const samePerson = (a, b) => norm(a) === norm(b) || surname(a) === surname(b);
 const byQid = Object.fromEntries(Object.entries(QID).map(([iso, q]) => [q, iso]));
 
 const res = await sparql();
@@ -71,7 +75,7 @@ for (const c of data.countries) {
   if (cands.some(x => x.preferred)) cands = cands.filter(x => x.preferred);
   const names = [...new Set(cands.map(x => x.name))];
   if (!names.length) { unclear.push(`${c.name}: Wikidata lists no current ${prop === 'P6' ? 'head of government' : 'head of state'}.`); continue; }
-  if (names.some(n => norm(n) === norm(c.leader))) continue;
+  if (names.some(n => samePerson(n, c.leader))) continue;
   if (names.length > 1) { unclear.push(`${c.name}: Wikidata lists several (${names.join(', ')}); site says ${c.leader}.`); continue; }
   changes.push({ country: c.name, from: c.leader, to: names[0] });
   c.leader = names[0];
