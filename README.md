@@ -47,10 +47,10 @@ The site is served by GitHub Pages from the `main` branch (Settings → Pages �
 
 ## Automatic updates
 
-Two jobs keep the data fresh. Neither publishes anything by itself: each opens a pull request, and only a merge puts it live.
+Two jobs keep the data fresh. Neither pushes straight to the live site: every change goes through a pull request, which Claude checks and merges (Louis gave that permission on 14 Dec 2026).
 
-1. **Daily data check** (`.github/workflows/daily-data-check.yml`, every morning): `scripts/update-leaders.mjs` compares each country's leader with Wikidata. If one changed, it opens a pull request titled “Data check: a leader changed”. Party and European family must then be checked by hand. Run it manually from the Actions tab with “Run workflow”.
-2. **Weekly review by Claude** (Mondays): a scheduled Claude session checks the news for upcoming elections, updates polls, dates and the “What's at stake” texts with sources, and opens a pull request.
+1. **Daily data check** (`.github/workflows/daily-data-check.yml`, every morning): `scripts/update-leaders.mjs` compares each country's leader with Wikidata. If one changed, it opens a pull request titled “Data check: a leader changed”. The next weekly review confirms the change in the news (Wikidata can be vandalised), fills in role, party and European family, and merges it. Run it manually from the Actions tab with “Run workflow”.
+2. **Weekly review by Claude** (Mondays): a scheduled Claude session checks the news for upcoming elections, updates polls, dates and the “What's at stake” texts with sources, opens a pull request, tests the site and merges it. It reports in a new project thread, with a link to each merged pull request; anything it could not confirm stays open there.
 
 For the daily job to open pull requests, this must be switched on once: Settings → Actions → General → Workflow permissions → “Allow GitHub Actions to create and approve pull requests”.
 

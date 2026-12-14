@@ -92,7 +92,7 @@ const lines = [];
 if (changes.length) {
   lines.push('## Leaders that changed', '', '| Country | Before | Now (Wikidata) |', '| --- | --- | --- |');
   for (const x of changes) lines.push(`| ${x.country} | ${x.from} | ${x.to} |`);
-  lines.push('', '**Before merging, check by hand** for each country above: `role`, `party` and `family` in `data/countries.json`, and whether the calendar or an election guide needs an update.');
+  lines.push('', '**Before merging**, the weekly Claude review confirms each change in the news, then checks `role`, `party` and `family` in `data/countries.json`, and whether the calendar or an election guide needs an update.');
 }
 if (unclear.length) lines.push('', '## Could not check', '', ...unclear.map(u => '- ' + u));
 lines.push('', '_Automatic daily check against [Wikidata](https://www.wikidata.org). Nothing goes live until this pull request is merged._');
