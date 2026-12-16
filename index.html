@@ -6,7 +6,7 @@
 <title>Europe Votes</title>
 <meta name="claude:search" content="Europe Votes is a prototype website that explains upcoming national elections in EU countries to ordinary citizens. A rotatable light blue 3D globe centred on Europe shows the 27 member states; hovering or tapping a country reveals who governs it, and yellow stars mark countries voting soon. Below are a compact election calendar and guides for France, Italy, Poland and Spain. It resembles a minimalist news explainer or election guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -14,11 +14,11 @@
 <div class="gl" id="gl" role="tooltip"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Details" hidden><button type="button" class="x" id="sheet-x" aria-label="Close">×</button><div id="sheet-b"></div></div>
 <nav class="tabbar" aria-label="Sections"><a href="#europe">Map</a><a href="#coming-up">Calendar</a><a href="#elections">Guides</a><a href="#table">EU table</a><a href="#glossary">Glossary</a></nav>
-<nav class="top" id="top"><div class="wrap"><a class="brand" href="#europe"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Europe Votes</a><a class="tab" href="#europe">Map</a><a class="tab" href="#coming-up">Coming up</a><a class="tab" href="#elections">Elections</a><a class="tab" href="#table">Europe’s table</a><a class="tab" href="#glossary">Glossary</a></div></nav>
+<nav class="top" id="top"><div class="wrap"><a class="brand" href="#europe"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>Europe Votes</a><span class="tabs-top"><a class="tab" href="#europe">Map</a><a class="tab" href="#elections">Elections</a><a class="tab" href="#table">Europe’s table</a><a class="tab" href="#glossary">Glossary</a></span><a class="cta" href="#coming-up">Coming up <span aria-hidden="true">→</span></a></div></nav>
 <main>
 
 <section class="view hero" id="europe"><div class="mapbox" id="mapbox">
- <h1>Who governs Europe, and who votes next<span id="maphint">Drag to turn the globe, scroll to zoom. Hover over a country to see who runs it.</span></h1>
+ <h1><span class="eyebrow">European elections, explained</span>Who governs Europe, and who votes next<span id="maphint">Drag to turn the globe, scroll to zoom. Hover over a country to see who runs it.</span></h1>
  <div class="stage">
   <canvas class="globe" id="globe" tabindex="0" role="img" aria-label="Globe with the 27 EU member states in light blue. Drag or use the arrow keys to turn it, scroll or plus and minus to zoom. To read about a country, use the country list below the globe."></canvas>
   <div class="gctl" role="group" aria-label="Globe controls"><button type="button" class="home" id="g-home" hidden>Back to Europe</button><button type="button" id="g-in" aria-label="Zoom in">+</button><button type="button" id="g-out" aria-label="Zoom out">−</button></div>
@@ -31,20 +31,19 @@
 </div></section>
 
 <section class="view band" id="coming-up" hidden><div class="wrap">
- <h2 tabindex="-1">Coming up</h2>
+ <div class="head"><div><p class="eyebrow">01 · Calendar</p><h2 tabindex="-1">Coming up</h2></div><p class="lead">Every national vote in the EU over the next twelve months, and how much each one matters for Europe as a whole.</p></div>
  <div class="list" id="cal"></div>
 </div></section>
 
 <section class="view band" id="elections" hidden><div class="wrap">
- <h2 tabindex="-1">Election guides</h2>
+ <div class="head"><div><p class="eyebrow">02 · Guides</p><h2 tabindex="-1">Election guides</h2></div><p class="lead">Who is running, what the polls say, and what is at stake for the rest of Europe.</p></div>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div id="guide"></div>
 </div></section>
 
 <div class="view" id="table" hidden>
 <section class="band"><div class="wrap">
- <h2 tabindex="-1">Europe’s table</h2>
- <p class="lead">The 27 leaders in the <button type="button" class="term" data-g="euco">European Council</button>, by <button type="button" class="term" data-g="groups">political family</button>, from <button type="button" class="term" data-g="lr">left to right</button>.</p>
+ <div class="head"><div><p class="eyebrow">03 · Europe’s table</p><h2 tabindex="-1">Europe’s table</h2></div><p class="lead">The 27 leaders in the <button type="button" class="term" data-g="euco">European Council</button>, by <button type="button" class="term" data-g="groups">political family</button>, from <button type="button" class="term" data-g="lr">left to right</button>.</p></div>
  <div class="lr" id="seats"></div>
  <div class="legend" id="legend"></div>
  <details class="more"><summary>How decisions are made</summary>
@@ -59,7 +58,7 @@
  </details>
 </div></section>
 <section class="band" id="how" aria-labelledby="h-how"><div class="wrap">
- <h2 id="h-how">How a national vote reaches Brussels</h2>
+ <div class="head"><div><p class="eyebrow">How it works</p><h2 id="h-how">How a national vote reaches Brussels</h2></div></div>
  <ol class="steps">
   <li><b>You vote</b>in a national election, for a parliament or a president.</li>
   <li><b>A government forms</b>often a <button type="button" class="term" data-g="coalition">coalition</button> of several parties.</li>
@@ -72,13 +71,13 @@
 </div>
 
 <section class="view band" id="glossary" hidden><div class="wrap">
- <h2 tabindex="-1">Glossary</h2>
- <p class="lead">The words this site uses, from A to Z. In the texts they are underlined and explain themselves when you point at or tap them.</p>
+ <div class="head"><div><p class="eyebrow">04 · Glossary</p><h2 tabindex="-1">Glossary</h2></div><p class="lead">The words this site uses, from A to Z. In the texts they are underlined and explain themselves when you point at or tap them.</p></div>
  <dl class="gloss" id="gloss"></dl>
 </div></section>
 </main>
 
 <footer class="band" id="about"><div class="wrap">
+ <div class="fhead"><p class="fbrand">Europe Votes</p><p class="ftag">Who governs Europe, and who votes next. A non-commercial guide for every citizen.</p><div class="flinks"><a href="#europe">Map</a><a href="#coming-up">Coming up</a><a href="#elections">Elections</a><a href="#table">Europe’s table</a><a href="#glossary">Glossary</a></div></div>
  <p>Europe Votes is a non-commercial project. Data last updated <span id="updated"></span>. Leaders as of December 2026 (<a href="https://en.wikipedia.org/wiki/European_Council">Wikipedia</a>); Spain’s Pedro Sánchez stays until a new government is sworn in. Polls: <a href="https://politpro.eu/en">PolitPro</a>, Wikipedia. Analysis drawn on <a href="https://carnegieendowment.org/research/2026/09/how-europes-2027-elections-could-test-eu-governance">Carnegie Europe</a>, <a href="https://blogs.lse.ac.uk/europpblog/2026/12/01/what-happened-in-spains-2026-general-election/">LSE EUROPP</a>, <a href="https://iep-berlin.de/en/projects/future-of-european-integration/eu-election-monitor/">IEP</a>. Voting rules: <a href="https://www.consilium.europa.eu/en/council-eu/voting-system/">Council of the EU</a>. Population shares are approximate (Eurostat 2025).</p>
  <p>“What’s at stake” texts and ratings are editorial drafts written with Claude and need human review. Globe: Natural Earth via world-atlas, drawn with d3-geo.</p>
 </div></footer>
