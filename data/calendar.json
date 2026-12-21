@@ -1,24 +1,30 @@
 [
  {
-  "when": "Dec 2026 – Jan 2027",
+  "when": "Jan 2027",
   "title": "Spain forms a government",
   "stakes": 3,
-  "text": "Feijóo ([[epp|EPP]]) needs Vox ([[pfe|Patriots]]) to win the [[investiture|investiture vote]]. Vox could enter a national government for the first time. Until then Sánchez leads a [[caretaker|caretaker government]]."
+  "text": "Feijóo ([[epp|EPP]]) needs Vox ([[pfe|Patriots]]) to win the [[investiture|investiture vote]], expected in the week of 11 January. PP and Vox are still negotiating, and Vox could enter a national government for the first time. Until then Sánchez leads a [[caretaker|caretaker government]]."
  },
  {
-  "when": "Early Jan 2027",
-  "title": "France: court rules on Le Pen",
+  "when": "Early 2027",
+  "title": "Belgium: new government or early vote",
+  "stakes": 2,
+  "text": "Prime Minister De Wever resigned on 12 December after budget talks failed and now leads a [[caretaker|caretaker government]]. Parties are trying to form a new [[coalition|coalition]]; De Wever says early elections are the only option if that fails."
+ },
+ {
+  "when": "4 Mar 2027",
+  "title": "France: top court hears Le Pen appeal",
   "stakes": 3,
-  "text": "France’s top court decides whether Marine Le Pen may run. If she is barred, Jordan Bardella is expected to stand for the National Rally ([[pfe|Patriots]])."
+  "text": "France’s top court hears Marine Le Pen’s appeal on 4 March and is expected to rule about four weeks later, before the first round. If her ban stands, Jordan Bardella is expected to stand for the National Rally ([[pfe|Patriots]])."
  },
  {
-  "when": "March 2027",
+  "when": "7 Mar 2027",
   "title": "Estonia elects parliament",
   "stakes": 2,
   "text": "A frontline state on Russia’s border; its line on Ukraine and defence carries weight in the [[euco|European Council]]."
  },
  {
-  "when": "April 2027",
+  "when": "18 Apr 2027",
   "title": "Finland elects parliament",
   "stakes": 2,
   "text": "Another country bordering Russia, and a voice for strict rules on the [[mff|EU budget]]."
@@ -28,6 +34,12 @@
   "title": "France elects a president",
   "stakes": 3,
   "text": "The hard right leads the polls. The president speaks for France in the [[euco|European Council]], and France is the EU’s second-largest country and only nuclear power. A [[runoff|run-off]] on 2 May decides."
+ },
+ {
+  "when": "Spring 2027",
+  "title": "Greece elects parliament",
+  "stakes": 2,
+  "text": "Mitsotakis’ centre-right ([[epp|EPP]]) seeks a third term. He has ruled out an early vote and says the election will be held in spring."
  },
  {
   "when": "May 2027",
@@ -40,12 +52,6 @@
   "title": "Italy elects parliament",
   "stakes": 3,
   "text": "Meloni seeks a second term under a new electoral law with a [[bonus|majority bonus]]. The two blocs are neck and neck."
- },
- {
-  "when": "By summer 2027",
-  "title": "Greece elects parliament",
-  "stakes": 2,
-  "text": "Mitsotakis’ centre-right ([[epp|EPP]]) seeks a third term."
  },
  {
   "when": "By autumn 2027",
