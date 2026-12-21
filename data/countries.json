@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "note": "Leaders as of December 2026. Editorial texts are drafts and need review."
  },
  "countries": [
@@ -12,7 +12,7 @@
    "role": "Prime minister",
    "party": "National Coalition",
    "family": "EPP",
-   "next": "Parliament, April 2027",
+   "next": "Parliament, 18 April 2027",
    "guide": ""
   },
   {
@@ -34,7 +34,7 @@
    "role": "Prime minister",
    "party": "Reform Party",
    "family": "RE",
-   "next": "Parliament, March 2027",
+   "next": "Parliament, 7 March 2027",
    "guide": ""
   },
   {
@@ -119,10 +119,10 @@
    "name": "Belgium",
    "wikidata": "Q31",
    "leader": "Bart De Wever",
-   "role": "Prime minister",
+   "role": "Prime minister, caretaker",
    "party": "N-VA",
    "family": "ECR",
-   "next": "",
+   "next": "Early election possible, not yet called",
    "guide": ""
   },
   {
@@ -287,7 +287,7 @@
    "role": "Prime minister",
    "party": "New Democracy",
    "family": "EPP",
-   "next": "Parliament, by summer 2027",
+   "next": "Parliament, spring 2027",
    "guide": ""
   },
   {
