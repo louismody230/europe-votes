@@ -6,7 +6,7 @@
   "facts": [
    [
     "Votes",
-    "18 Apr and 2 May 2027"
+    "11 and 25 Apr 2027"
    ],
    [
     "Electing",
@@ -19,10 +19,6 @@
   ],
   "polls": [
    [
-    "Jordan Bardella · RN",
-    35.4
-   ],
-   [
     "Marine Le Pen · RN",
     33.9
    ],
@@ -32,26 +28,26 @@
    ],
    [
     "Édouard Philippe · Horizons",
-    14.3
+    13.9
    ],
    [
     "David Lisnard · NE",
-    12.3
+    13.0
    ],
    [
     "Raphaël Glucksmann · PS/PP",
-    12.1
+    12.2
    ],
    [
     "Gabriel Attal · RE",
-    8.5
+    8.2
    ],
    [
     "Bruno Retailleau · LR",
-    7.5
+    7.3
    ]
   ],
-  "src": "First-round [[polls|poll average]] per candidate across tested scenarios, <a href=\"https://politpro.eu/en/france/presidential-election\">PolitPro</a>, 13 Dec 2026. Only one of Bardella or Le Pen will run.",
+  "src": "First-round [[polls|poll average]] per candidate across tested scenarios, <a href=\"https://politpro.eu/en/france/presidential-election\">PolitPro</a>, 27 Dec 2026. Not shown: François Hollande (7.9%), who is <a href=\"https://en.wikipedia.org/wiki/2027_French_presidential_election\">still weighing a run</a>.",
   "stakes": [
    [
     "Ukraine and defence",
@@ -106,38 +102,38 @@
   "polls": [
    [
     "Brothers of Italy · Meloni",
-    27.7
+    27.4
    ],
    [
     "Democratic Party · Schlein",
-    20.4
+    19.9
    ],
    [
     "Five Star · Conte",
-    12.5
+    13.0
    ],
    [
     "Forza Italia · Tajani",
-    7.2
+    7.0
    ],
    [
     "National Future · Vannacci",
-    7.1
-   ],
-   [
-    "Greens and Left",
     6.2
    ],
    [
+    "Greens and Left",
+    6.1
+   ],
+   [
     "League · Salvini",
-    5.7
+    5.6
    ],
    [
     "Action · Calenda",
-    3
+    3.2
    ]
   ],
-  "src": "<a href=\"https://en.wikipedia.org/wiki/Next_Italian_general_election\">Wikipedia</a> citing PolitPro, 25 Oct 2026. Blocs: centre-right 43.1%, centre-left 42.9%.",
+  "src": "<a href=\"https://politpro.eu/en/italy\">PolitPro</a> election trend, 27 Dec 2026. Blocs: centre-right 42.7%, centre-left 42.7% (<a href=\"https://en.wikipedia.org/wiki/Next_Italian_general_election\">Wikipedia</a> citing PolitPro, 18 Dec 2026).",
   "stakes": [
    [
     "Bridge to the right",
@@ -162,7 +158,7 @@
    ],
    [
     "Centre-left wins",
-    "Italy moves back to the centre-left ([[sd|S&D]]); its candidate is chosen in a primary in February 2027."
+    "Italy moves back to the centre-left ([[sd|S&D]]); its candidate is to be chosen in a primary, probably in February 2027."
    ],
    [
     "No bloc reaches 42%",
@@ -191,38 +187,38 @@
   "polls": [
    [
     "Civic Coalition · Tusk",
-    33.0
+    33.2
    ],
    [
     "Law and Justice · PiS",
-    22.7
+    22.4
    ],
    [
     "Confederation",
-    13.7
+    13.2
    ],
    [
     "Crown Confederation · Braun",
-    8.6
+    8.8
    ],
    [
     "The Left",
-    6.1
+    6.2
    ],
    [
     "Development Plus · Morawiecki",
-    4.8
+    5.0
    ],
    [
     "Together · Razem",
-    4.6
+    4.7
    ],
    [
     "People’s Party · PSL",
-    3.8
+    3.9
    ]
   ],
-  "src": "<a href=\"https://politpro.eu/en/poland/parliamentary-election\">PolitPro</a> election trend, 20 Dec 2026. Parties below 5% win no seats ([[threshold|threshold]]).",
+  "src": "<a href=\"https://politpro.eu/en/poland/parliamentary-election\">PolitPro</a> election trend, 27 Dec 2026. Parties below 5% win no seats ([[threshold|threshold]]).",
   "stakes": [
    [
     "Ukraine",
@@ -273,11 +269,11 @@
   "polls": [
    [
     "People’s Party · Feijóo",
-    132
+    133
    ],
    [
     "Socialists · PSOE",
-    116
+    117
    ],
    [
     "Vox · Abascal",
@@ -300,7 +296,7 @@
     5
    ]
   ],
-  "src": "Seats won, provisional, <a href=\"https://blogs.lse.ac.uk/europpblog/2026/12/01/what-happened-in-spains-2026-general-election/\">LSE EUROPP</a>. PP and Vox together: 184.",
+  "src": "Seats in the new Congress, <a href=\"https://www.telecinco.es/noticias/espana/20261222/congreso-diputados-grupos-parlamentarios-legislatura_18_021031850.html\">Telecinco</a>, 22 Dec 2026, and <a href=\"https://politpro.eu/en/spain\">PolitPro</a>. PP and Vox together: 185.",
   "stakes": [
    [
     "Balance at Europe’s table",
